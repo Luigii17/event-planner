@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 import { prisma } from "@/lib/auth/prisma";
 import { Card, CardHeader, CardContent, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
-import type { RsvpStatus as PrismaRsvpStatus } from "@/app/generated/prisma/enums";
+import type { RspvStatus as PrismaRsvpStatus } from "@/app/generated/prisma/enums";
 
 export function countByStatus(rspvs: { status: PrismaRsvpStatus }[]) {
   let goingCount = 0;
