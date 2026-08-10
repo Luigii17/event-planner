@@ -45,6 +45,11 @@ function parseRsvp(formData: FormData) {
 
 export async function createEventAction(formData: FormData) {
   const session = await getSession();
+
+  if (!session?.data?.user) {
+    throw new Error("Not authorized: you have to log-in to create event");
+  }
+
   const userId = session.data.user.id;
   const input = parseCreateEvent(formData);
 
@@ -67,6 +72,11 @@ export async function createEventAction(formData: FormData) {
 
 export async function createInviteLinkAction(eventId: string) {
   const session = await getSession();
+
+  if (!session?.data?.user) {
+    throw new Error("Not authorized: you have to log-in to create event");
+  }
+
   const userId = session.data.user.id;
 
   const owns = await prisma.event.findFirst({
@@ -123,11 +133,11 @@ export async function submitOrUpdateRsvpAction(
       name: input.name,
       email: input.email,
       emailNormalized,
-      status: input.status as RsvpStatus,
+      status: input.status as RspvStatus,
     },
     update: {
       name: input.name,
-      status: input.status as RsvpStatus,
+      status: input.status as RspvStatus,
       respondedAt: new Date(),
     },
   });
