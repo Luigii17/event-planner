@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/auth/prisma";
 import { getSession } from "../auth/server";
 import { redirect } from "next/navigation";
-import { RsvpStatus } from "@/app/generated/prisma/enums";
+import { RspvStatus } from "@/app/generated/prisma/enums";
 
 function parseCreateEvent(formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
