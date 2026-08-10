@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "@neondatabase/auth/ui/tailwind";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-border: var(--border);
+}
+
+:root {
+	--background: #ffffff;
+	--foreground: #09090b;
+	--card: #ffffff;
+	--card-foreground: #09090b;
+	--primary: #18181b;
+	--primary-foreground: #fafafa;
+	--border: #e4e4e7;
+}
+
+.dark {
+	--background: #09090b;
+	--foreground: #fafafa;
+
+	/* Tarjetas y contenedores (como el dashboard) */
+	--card: #121215;
+	--card-foreground: #fafafa;
+	--popover: #18181b;
+	--popover-foreground: #fafafa;
+
+	/* Inputs, Textareas y Bordes */
+	--input: #18181b;
+	--border: #27272a;
+	--ring: #a1a1aa;
+
+	/* Elementos principales */
+	--primary: #fafafa;
+	--primary-foreground: #18181b;
+	--secondary: #27272a;
+	--secondary-foreground: #fafafa;
+	--muted: #27272a;
+	--muted-foreground: #a1a1aa;
+
+	--sidebar: #18181b;
+	--sidebar-foreground: #fafafa;
+	--sidebar-border: #27272a;
+}
+
+/* Forzar que el fondo y texto usen las variables globales de Tailwind */
+html,
+body {
+	background-color: var(--background);
+	color: var(--foreground);
+	min-height: 100%;
+}
+
+body {
+	background-image:
+		radial-gradient(1200px circle at 20% -10%, rgb(168 117 255 / 0.2), transparent 40%),
+		radial-gradient(1000px circle at 120% 10%, rgb(149 95 255 / 0.15), transparent 38%);
+}
+
+/* Forzar modo oscuro absoluto global */
+html.dark,
+body.dark,
+.dark {
+	background-color: #09090b !important;
+	color: #fafafa !important;
+}
+
+html.dark body {
+	background-image:
+		radial-gradient(1200px circle at 20% -10%, rgb(168 117 255 / 0.2), transparent 40%),
+		radial-gradient(1000px circle at 120% 10%, rgb(149 95 255 / 0.15), transparent 38%) !important;
+	background-color: #09090b !important;
+}
+
+/* Forzar que cualquier elemento de la app herede el texto claro y elimine fondos blancos accidentales */
+* {
+	border-color: var(--border);
+}
+
+body {
+	background-color: #09090b !important;
+	color: #fafafa !important;
+}
