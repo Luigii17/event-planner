@@ -5,6 +5,7 @@ import { Label } from "./ui/label";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { submitOrUpdateRsvpAction } from "@/lib/actions/events";
+import { prisma } from "@/lib/auth/prisma";
 
 export async function InviteRsvpContent({
   token,
