@@ -1,7 +1,5 @@
 import dotenv from "dotenv";
 import { defineConfig } from "@prisma/config";
-import { PrismaNeon } from "@prisma/adapter-neon";
-import { Pool } from "@neondatabase/serverless";
 
 dotenv.config();
 
@@ -13,11 +11,8 @@ if (!connectionString) {
   );
 }
 
-const pool = new Pool({ connectionString });
-
 export default defineConfig({
   datasource: {
     url: connectionString,
   },
-  adapter: () => new PrismaNeon(pool as any),
 });

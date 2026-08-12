@@ -1,5 +1,5 @@
-import { PrismaPg } from "@prisma/adapter-pg";
-
+import { PrismaNeon } from "@prisma/adapter-neon";
+import { Pool } from "@neondatabase/serverless";
 import { PrismaClient } from "@/app/generated/prisma/client";
 
 const globalForPrisma = globalThis as unknown as {
@@ -12,7 +12,10 @@ function createPrismaClient() {
     throw new Error("DATABASE_URL is not set.");
   }
 
-  const adapter = new PrismaPg({ connectionString });
+  const pool = new Pool({ connectionString });
+
+  const adapter = new PrismaNeon(pool as any);
+
   return new PrismaClient({ adapter });
 }
 
