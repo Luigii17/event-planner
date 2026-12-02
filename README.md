@@ -18,14 +18,22 @@ Aplicación web full-stack para la creación, programación y administración de
 
 ## 📦 Instalación y uso local
 
+
 1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/TuUsuario/tu-repositorio-eventos.git](https://github.com/TuUsuario/tu-repositorio-eventos.git)
 
-```bash
-git clone [https://github.com/TuUsuario/tu-repositorio-eventos.git](https://github.com/TuUsuario/tu-repositorio-eventos.git)
-npm install
+2. Instalar dependencias:
+	```bash
+	npm install
 
-npx prisma generate
+ 3. Configurar variables de entorno:
+	```bash
+	npx prisma generate
 
-npm run dev
+	
+3. Iniciar el servidor:
+	```bash
+	npm run dev
 
-Abrir en el navegador: http://localhost:3000
+4. Abrir en el navegador: http://localhost:3000
